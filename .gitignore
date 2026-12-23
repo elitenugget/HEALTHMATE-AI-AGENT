@@ -290,3 +290,7 @@ sessions/
 
 # Demo videos
 *.mp4
+
+# IntelliJ IDEA
+.idea/
+*.iml
