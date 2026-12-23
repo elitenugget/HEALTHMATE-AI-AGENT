@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 문서 기본 정보와 스타일 파일을 연결합니다. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEALTHMATE AI AGENT</title>
+    <link rel="stylesheet" href="/static/chat.css?theme=blue">
+    <script src="/static/chat.js" defer></script>
+</head>
+<body>
+    <!-- 채팅 화면 상단 서비스 이름 및 이동 영역입니다. -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">+</div>
+            <div>
+                <h1>HEALTHMATE</h1>
+                <p>AI AGENT</p>
+            </div>
+        </div>
+        <span class="model-label"><span class="model-dot" aria-hidden="true"></span> 건강 관리 AI</span>
+    </header>
+
+    <main class="chat-layout">
+        <!-- 질문과 답변이 추가되는 대화 영역입니다. -->
+        <section class="conversation" id="conversation" aria-label="대화 내용" tabindex="0">
+            <div class="conversation-inner" id="messages">
+                <div id="welcome" class="welcome">
+                    <div class="welcome-icon" aria-hidden="true">+</div>
+                    <h2>오늘 어떤 건강 궁금증이 있나요?</h2>
+                    <p>식단, 영양, 운동, 수분에 대해 편하게 질문해 보세요.</p>
+                    <!-- 처음 접속했을 때 사용할 수 있는 추천 질문입니다. -->
+                    <div class="suggestions" aria-label="추천 질문">
+                        <button type="button" class="suggestion" data-question="단백질은 왜 필요한가요?">단백질은 왜 필요한가요?<span aria-hidden="true">↗</span></button>
+                        <button type="button" class="suggestion" data-question="운동은 얼마나 해야 하나요?">운동은 얼마나 해야 하나요?<span aria-hidden="true">↗</span></button>
+                        <button type="button" class="suggestion" data-question="물을 충분히 마시는 방법은?">물을 충분히 마시는 방법은?<span aria-hidden="true">↗</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 질문 입력, 전송 및 요청 상태 안내 영역입니다. -->
+        <div class="composer-area">
+            <div class="composer-inner">
+                <div class="status" id="status" role="status" aria-live="polite"></div>
+                <form id="chat-form" class="composer">
+                    <label class="visually-hidden" for="question">질문 입력</label>
+                    <textarea id="question" name="question" rows="2" placeholder="건강에 대해 궁금한 점을 입력하세요." required></textarea>
+                    <button id="send-button" class="send-button" type="submit" disabled>전송 <span aria-hidden="true">↑</span></button>
+                </form>
+                <p class="composer-note">Enter로 전송 · Shift + Enter로 줄바꿈 <span>건강정보는 일반적인 참고용으로 제공됩니다.</span></p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
